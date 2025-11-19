@@ -18,6 +18,7 @@
         $password = $_POST["password"];
 
         $errors = array();
+        
 
          require_once "database.php";
          $sql = "SELECT * FROM users WHERE email = '$email'";
@@ -28,11 +29,9 @@
              echo "<div class='alert alert-success'>You make your login</div>";
              header("location: index.php");
             }else{
-                echo "<div class='alert alert-danger'>Your password doesn't match</div>";
+                echo "<div class='alert alert-danger'>Your email or password not match</div>";
             }
-           }else{
-            echo "<div class='alert alert-danger'>Your credentials doesn't match</div>";
-         }
+           }
     }
     ?>
     <div class="container">
@@ -50,8 +49,8 @@
             </div>
         </form>
         <div class="sendtologin">
-            <p>Don't have any account?</p>
-            <a href="registration.php">Registration</a>
+            <p>Don't have any account? <a href="registration.php">Registration</a></p>
+            
         </div>
     </div>
 

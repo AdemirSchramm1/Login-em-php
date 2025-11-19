@@ -81,8 +81,7 @@
             </div>
         </form>
         <div class="sendtologin">
-            <p>Already have account?</p>
-            <a href="login.php">Login</a>
+            <p>Already have account?  <a href="login.php">Login</a></p>
         </div>
     </div>
 </body>
