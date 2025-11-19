@@ -11,9 +11,10 @@
 </head>
 
 <body>
-<div class="container">
-    <h1>Wellcome</h1>
-</div>
+    <div class="container">
+        <h1>Wellcome</h1>
+        <a href="logout.php" class="btn btn-warning">Logout</a>
+    </div>
 </body>
 
 </html>
