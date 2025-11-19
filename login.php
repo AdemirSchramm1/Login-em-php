@@ -13,27 +13,45 @@
 
 <body>
     <?php
-        if(isset($_POST["submit"])){
-            $email = $_POST["email"];
-            $password = $_POST["password"];
-            
-        }
+    if (isset($_POST["login"])) {
+        $email = $_POST["email"];
+        $password = $_POST["password"];
+
+        $errors = array();
+
+         require_once "database.php";
+         $sql = "SELECT * FROM users WHERE email = '$email'";
+         $result = mysqli_query($conn , $sql);
+        $user = mysqli_fetch_assoc($result);
+         if($user){
+            if( password_verify($pessword, $user["password"])){
+             echo "<div class='alert alert-success'>You make your login</div>";
+             header("location: index.php");
+
+            }
+           }else{
+            echo "<div class='alert alert-danger'>Your credentials doesn't match</div>";
+         }
+    }
     ?>
     <div class="container">
         <h1>Make your login</h1>
-        <form action="login.php" method="post">
-            <div class="form-gorup">
+        <form action="login.php" method="POST">
+            <div class="form-group">
                 <input type="email" class="form-control" name="email" placeholder="Email">
             </div>
-            <div class="form-gorup">
+            <div class="form-group">
                 <input type="password" class="form-control" name="password" placeholder="Password">
             </div>
-            
-            <div class="form-gorup">
-                <input type="submit" class="form-control" name="submit" placeholder="Login">
+
+            <div class="form-btn">
+                <input type="login" class="btn btn-primary" value="login" name="login">
             </div>
         </form>
-
+        <div class="sendtologin">
+            <p>Don't have any account?</p>
+            <a href="registration.php">Registration</a>
+        </div>
     </div>
 
 </body>
