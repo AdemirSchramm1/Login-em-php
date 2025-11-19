@@ -13,7 +13,7 @@
 
 <body>
     <?php
-    if (isset($_POST["login"])) {
+    if (isset($_POST["submit"])) {
         $email = $_POST["email"];
         $password = $_POST["password"];
 
@@ -24,10 +24,11 @@
          $result = mysqli_query($conn , $sql);
         $user = mysqli_fetch_assoc($result);
          if($user){
-            if( password_verify($pessword, $user["password"])){
+            if( password_verify($password, $user["password"])){
              echo "<div class='alert alert-success'>You make your login</div>";
              header("location: index.php");
-
+            }else{
+                echo "<div class='alert alert-danger'>Your password doesn't match</div>";
             }
            }else{
             echo "<div class='alert alert-danger'>Your credentials doesn't match</div>";
@@ -45,7 +46,7 @@
             </div>
 
             <div class="form-btn">
-                <input type="login" class="btn btn-primary" value="login" name="login">
+                <input type="submit" class="btn btn-primary" value="submit" name="submit">
             </div>
         </form>
         <div class="sendtologin">
